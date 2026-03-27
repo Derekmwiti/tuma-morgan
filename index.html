@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Tuma Morgan Errands & Delivery — Professional errand services & delivery in Nairobi.">
+    <title>Tuma Morgan Errands & Delivery | Professional Errand Services</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <a href="index.html" class="logo">Tuma Morgan <span>Errands & Delivery</span></a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="contact.html">Book Now</a></li>
+        </ul>
+
+        <button class="hamburger" id="hamburgerBtn" aria-label="Toggle menu" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </nav>
+
+    <div class="page-wrapper">
+
+        <!-- HERO -->
+        <section class="hero" id="home">
+
+            <div class="hero-content">
+                <span class="hero-badge"> Nairobi's Trusted Errand </span>
+                <h1>We Run Your <span class="highlight">Errands</span>,<br>You Live Your Life.</h1>
+                <p>From CBD pickups to grocery runs, gift shopping to government offices 
+                Tuma Morgan Errands & Delivery handles it all. Fast, reliable, and affordable across Nairobi.</p>
+                <div class="hero-buttons">
+                    <a href="contact.html" class="btn btn-primary">Book an Errand →</a>
+                    <a href="services.html" class="btn btn-outline">View Services</a>
+                </div>
+                <div class="hero-stats">
+                <div class="stat-item">
+                    <h3>500+</h3>
+                    <p>Errands Completed</p>
+                </div>
+                <div class="stat-item">
+                    <h3>4.9★</h3>
+                    <p>Client Rating</p>
+                </div>
+                <div class="stat-item">
+                    <h3>24hr</h3>
+                    <p>Response Time</p>
+                </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SERVICES PREVIEW -->
+        <section style="background: var(--bg-card); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+
+            <div class="section-header">
+                <span class="section-label">What We Do</span>
+                <h2>Popular Services</h2>
+                <p>We handle the tasks that eat into your day so you can focus on what matters.</p>
+            </div>
+
+            <div class="grid-3">
+                <div class="card">
+                    <div class="card-icon"><i data-feather="shopping-cart"></i></div>
+                        <h3>Shopping Errands</h3>
+                        <p>Personal shopping at Gikomba, Eastleigh, Marikiti and supermarkets. We find it, buy it, bring it.</p>
+                        <p class="mt-2" style="color: var(--primary); font-weight: 600; font-size: 0.9rem;">From Ksh 100</p>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-icon"><i data-feather="briefcase"></i></div>
+                        <h3>Bank & Office Runs</h3>
+                        <p>Bank deposits, withdrawals, government offices, and document submissions handled efficiently.</p>
+                        <p class="mt-2" style="color: var(--primary); font-weight: 600; font-size: 0.9rem;">From Ksh 300</p>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-icon"><i data-feather="package"></i></div>
+                        <h3>Pickup & Delivery</h3>
+                        <p>Package pickups, consolidation, and same-day delivery services within Nairobi CBD and beyond.</p>
+                        <p class="mt-2" style="color: var(--primary); font-weight: 600; font-size: 0.9rem;">From Ksh 150</p>
+                    </div>
+                </div>
+
+                <div class="text-center" style="margin-top: 40px;">
+                    <a href="services.html" class="btn btn-outline">See Full Pricing →</a>
+                </div>
+        </section>
+
+    <!-- HOW IT WORKS -->
+    <section id="how-it-works">
+        <div class="section-header">
+            <span class="section-label">Simple Process</span>
+            <h2>How It Works</h2>
+            <p>Getting your errands done is as easy as 1, 2, 3.</p>
+        </div>
+
+        <div class="grid-3">
+        <div class="card text-center">
+        <div class="card-icon" style="margin: 0 auto 20px;"><i data-feather="clipboard"></i>
+</div>
+            <h3>1. Tell Us Your Errand</h3>
+            <p>Fill out our booking form or WhatsApp us with the details — what, where, and when.</p>
+        </div>
+        <div class="card text-center">
+            <div class="card-icon" style="margin: 0 auto 20px;"><i data-feather="check"></i></div>
+            <h3>2. We Confirm & Quote</h3>
+            <p>We review your request and send a confirmed quote. You approve before we move.</p>
+        </div>
+        <div class="card text-center">
+            <div class="card-icon" style="margin: 0 auto 20px;"><i data-feather="coffee"></i></div>
+            <h3>3. Sit Back & Relax</h3>
+            <p>We handle everything and update you in real time. Errand done.</p>
+        </div>
+        </div>
+    </section>
+
+    <!-- CTA BANNER -->
+    <section style="background: linear-gradient(135deg, rgba(232,160,32,0.12), rgba(232,160,32,0.05)); border-top: 1px solid rgba(232,160,32,0.2); border-bottom: 1px solid rgba(232,160,32,0.2); text-align: center; padding: 70px 5%;">
+        <span class="section-label">Get Started Today</span>
+        <h2 style="font-family: var(--font-heading); font-size: clamp(1.8rem, 3vw, 2.4rem); margin: 12px 0 16px;">
+        Ready to Free Up Your Time?
+        </h2>
+        <p style="color: var(--text-muted); margin-bottom: 32px; max-width: 480px; margin-left: auto; margin-right: auto;">
+            Call or WhatsApp us at <strong style="color: var(--primary);">0746 856 367</strong> —
+            or fill in our quick booking form.
+        </p>
+        <a href="contact.html" class="btn btn-primary">Book an Errand Now →</a>
+    </section>
+
+    </div>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="logo">Tuma Morgan Errands & Delivery</div>
+                <p>Professional errand services across Nairobi. Reliable, affordable, and always on time.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="services.html">Services & Pricing</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="contact.html">Book an Errand</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+
+            <h4>Contact</h4>
+            <ul>
+                <li><a href="tel:+254746856367"><i data-feather="phone"></i> 0746 856 367</a></li>
+                <li><a href="https://wa.me/254746856367" target="_blank"><i data-feather="message-circle"></i> WhatsApp Us</a></li>
+                <li><a href="#"><i data-feather="map-pin"></i> Nairobi CBD, Kenya</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>&copy; 2026 Tuma Morgan Errands & Delivery. All rights reserved.</p>
+        <p>Designed by <span class="author-credit">MwitiDerek</span> &nbsp;|&nbsp; Reg No: <span class="author-credit">BSE-01-0027/2024</span></p>
+    </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="js/main.js"></script>
+
+</body>
+</html>

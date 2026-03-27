@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Tuma Morgan Errands & Delivery — Gallery of our work across Nairobi.">
+    <title>Gallery | Tuma Morgan Errands & Delivery</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="logo">Tuma Morgan <span>Errands & Delivery</span></a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="gallery.html" class="active">Gallery</a></li>
+            <li><a href="contact.html">Book Now</a></li>
+        </ul>
+        <button class="hamburger" aria-label="Toggle menu" onclick="toggleMenu()">
+        <span></span>
+        <span></span>
+        <span></span>
+        </button>
+    </nav>
+
+    <div class="page-wrapper">
+
+        <!-- PAGE HERO -->
+        <div class="page-hero">
+            <h1>Our <span style="color: var(--primary);">Gallery</span></h1>
+            <p>A glimpse of Tuma Morgan in action — errands done, clients happy.</p>
+        </div>
+
+
+        <!-- FILTER BUTTONS -->
+        <section style="padding-bottom: 0;">
+            <div class="section-header">
+                <span class="section-label">Browse</span>
+                <h2>Our Work in Pictures</h2>
+                <p>Click a category to filter the gallery.</p>
+            </div>
+
+            <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 40px;">
+                <button class="btn btn-primary" onclick="filterGallery('all')" id="btn-all">All</button>
+                <button class="btn btn-outline" onclick="filterGallery('shopping')" id="btn-shopping">Shopping</button>
+                <button class="btn btn-outline" onclick="filterGallery('delivery')" id="btn-delivery">Delivery</button>
+                <button class="btn btn-outline" onclick="filterGallery('office')" id="btn-office">Office Runs</button>
+            </div>
+
+            <!-- PHOTO GALLERY GRID -->
+            <div class="gallery-grid" id="galleryGrid">
+
+                <!-- Each gallery item has a data-category attribute used by the JS filter -->
+
+                <div class="gallery-item" data-category="shopping">
+                    <img src="images/tuma errands3.jpeg" alt="Personal shopping at Gikomba market">
+                    <div class="gallery-overlay">
+                        <p>Personal Shopping — Gikomba</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="delivery">
+                    <img src="images/tuma errands6.jpg" alt="Package pickup and delivery in Nairobi CBD">
+                    <div class="gallery-overlay">
+                        <p>CBD Package Pickup</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="office">
+                    <img src="images/tuma errands1.jpg" alt="Government office errand run">
+                    <div class="gallery-overlay">
+                        <p>Government Office Run</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="shopping">
+                    <img src="images/tuma errands4.jpg" alt="Grocery shopping errand">
+                    <div class="gallery-overlay">
+                        <p>Grocery Shopping Run</p>
+                    </div>
+                </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- VIDEO SECTION -->
+        <section style="background: var(--bg-card); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+            <div class="section-header">
+                <span class="section-label">Watch</span>
+                <h2>See Us in Action</h2>
+                <p>A short promo video showing how Tuma Morgan works for you.</p>
+            </div>
+
+            <div style="max-width: 800px; margin: 0 auto;">
+
+                <video
+                controls
+                width="100%"
+                style="border-radius: 12px; border: 1px solid var(--border);"
+                poster="images/video-poster.jpg">
+                <source src="videos/tuma errands1.mp4" type="video/mp4">
+                <source src="videos/tuma errands2.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+                </video>
+
+                <p style="color: var(--text-muted); text-align: center; margin-top: 16px; font-size: 0.9rem;">
+                    Tuma Morgan Errands & Delivery — How It Works
+                </p>
+            </div>
+        </section>
+
+        <!-- AUDIO SECTION -->
+        <section>
+            <div class="section-header">
+                <span class="section-label">Listen</span>
+                <h2>Client Testimonials</h2>
+                <p>Hear directly from clients who trust Tuma Morgan with their errands.</p>
+            </div>
+
+            <div class="grid-2" style="max-width: 900px; margin: 0 auto;">
+
+                <!-- AUDIO CARD 1 -->
+                <div class="card">
+                <div class="card-icon">🎙️</div>
+                <h3>Jane M. — Westlands</h3>
+            
+                <audio controls style="width: 100%;">
+                    <source src="audio/testimonial-jane.mp3" type="audio/mpeg">
+                    Your browser does not support the audio element.
+                </audio>
+            </div>
+
+            <!-- AUDIO CARD 2 -->
+            <div class="card">
+                <div class="card-icon">🎙️</div>
+                <h3>Brian K. — Kasarani</h3>
+                <audio controls style="width: 100%;">
+                    <source src="audio/testimonial-brian.mp3" type="audio/mpeg">
+                    Your browser does not support the audio element.
+                </audio>
+            </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section style="background: linear-gradient(135deg, rgba(232,160,32,0.12), rgba(232,160,32,0.05)); border-top: 1px solid rgba(232,160,32,0.2); border-bottom: 1px solid rgba(232,160,32,0.2); text-align: center; padding: 70px 5%;">
+            <span class="section-label">Like What You See?</span>
+            <h2 style="font-family: var(--font-heading); font-size: clamp(1.8rem, 3vw, 2.4rem); margin: 12px 0 16px;">
+                Book Your Errand Today
+            </h2>
+            <p style="color: var(--text-muted); margin-bottom: 32px; max-width: 480px; margin-left: auto; margin-right: auto;">
+                Join hundreds of satisfied clients across Nairobi.
+            </p>
+            <a href="contact.html" class="btn btn-primary">Book an Errand →</a>
+        </section>
+
+    </div>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="logo">Tuma Morgan Errands & Delivery</div>
+                <p>Professional errand services across Nairobi. Reliable, affordable, and always on time.</p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="services.html">Services & Pricing</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="contact.html">Book an Errand</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <ul>
+                <li><a href="tel:+254746856367"><i data-feather="phone"></i> 0746 856 367</a></li>
+                <li><a href="https://wa.me/254746856367" target="_blank"><i data-feather="message-circle"></i> WhatsApp Us</a></li>
+                <li><a href="#"><i data-feather="map-pin"></i> Nairobi CBD, Kenya</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Tuma Morgan Errands & Delivery. All rights reserved.</p>
+            <p>Designed by <span class="author-credit">Mwiti Derek</span> &nbsp;|&nbsp; Reg No: <span class="author-credit">BSE-01-0027/2024</span></p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="js/main.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Book an errand with Tuma Morgan Errands & Delivery — Nairobi's trusted errand service.">
+    <title>Book an Errand | Tuma Morgan Errands & Delivery</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="logo">Tuma Morgan <span>Errands & Delivery</span></a>
+            <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="contact.html" class="active">Book Now</a></li>
+        </ul>
+        <button class="hamburger" aria-label="Toggle menu" onclick="toggleMenu()">
+        <span></span>
+        
+        </button>
+    </nav>
+
+    <div class="page-wrapper">
+
+        <!-- PAGE HERO -->
+        <div class="page-hero">
+            <h1>Book an <span style="color: var(--primary);">Errand</span></h1>
+            <p>Fill in the form below and we'll confirm your booking within the hour.</p>
+        </div>
+
+
+    <!-- BOOKING FORM + CONTACT INFO -->
+        <section id="booking-section">
+
+            <div class="grid-2" style="gap: 60px; align-items: start;">
+
+                <!-- LEFT: BOOKING FORM -->
+                <div>
+                    <span class="section-label">Booking Form</span>
+                    <h2 style="font-family: var(--font-heading); font-size: 1.9rem; margin: 12px 0 28px;">
+                    Tell Us Your Errand
+                    </h2>
+                
+
+                    <!-- SUCCESS ALERT — hidden by default, shown by JS on success -->
+                    <div class="alert alert-success" id="successAlert">
+                        ✅ Booking received! We will confirm via WhatsApp within the hour.
+                    </div>
+
+                    <!-- ERROR ALERT — shown if general validation fails -->
+                    <div class="alert alert-error" id="errorAlert">
+                        ❌ Please fix the errors below before submitting.
+                    </div>
+
+                    <form id="bookingForm" onsubmit="validateForm(event)" novalidate>
+
+                        <!-- FULL NAME -->
+                        <div class="form-group">
+                            <label for="fullName">Full Name *</label>
+                            <input
+                                type="text"
+                                id="fullName"
+                                name="fullName"
+                                placeholder="e.g. Jane Mwangi"
+                                autocomplete="name">
+                            <span class="error-msg" id="fullName-error"></span>
+                        </div>
+
+                        <!-- PHONE NUMBER -->
+                        <div class="form-group">
+                            <label for="phone">Phone Number *</label>
+                            <input
+                                type="tel"
+                                id="phone"
+                                name="phone"
+                                placeholder="e.g. 0712345678"
+                                maxlength="10"
+                                autocomplete="tel">
+                            <span class="error-msg" id="phone-error"></span>
+                        </div>
+
+                        <!-- EMAIL (optional) -->
+                        <div class="form-group">
+                            <label for="email">Email Address <span style="color: var(--text-muted); font-weight: 400;">(optional)</span></label>
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                placeholder="e.g. jane@email.com"
+                                autocomplete="email">
+                            <span class="error-msg" id="email-error"></span>
+                        </div>
+
+                        <!-- SERVICE TYPE -->
+                        <div class="form-group">
+                            <label for="serviceType">Service Type *</label>
+                            <select id="serviceType" name="serviceType">
+                                <option value="">-- Select a service --</option> 
+                                <optgroup label="Shopping & Pickups">
+                                    <option value="cbd-check">CBD Shop Verification — Ksh 150</option>
+                                    <option value="outside-cbd">Outside CBD Verification — Ksh 250+</option>
+                                    <option value="cbd-pickup">CBD Package Pickup & Drop — Ksh 100</option>
+                                    <option value="consolidate">Package Consolidation — Ksh 150</option>
+                                    <option value="personal-shop">Personal Shopping — Ksh 500–2,000</option>
+                                    <option value="gift-shop">Gift Shopping — Ksh 200+</option>
+                                    <option value="grocery">Grocery Shopping — Ksh 500+</option>
+                                </optgroup>
+                                <optgroup label="Deliveries & Runs">                
+                                    <option value="meal-pickup">Meal Pickup & Delivery — Ksh 300+</option>
+                                    <option value="bank-run">Bank Run — Ksh 300+</option>
+                                    <option value="govt-office">Government Office Run — Ksh 300+</option>
+                                    <option value="locate-item">Locate Hard-to-Find Item — Ksh 150/item</option>
+                                    <option value="delivery">Delivery Services — Ksh 300+</option>
+                                </optgroup>
+                            </select>
+                            <span class="error-msg" id="serviceType-error"></span>
+                        </div>
+
+                        <!-- LOCATION -->
+                        <div class="form-group">
+                            <label for="location">Your Location / Pickup Point *</label>
+                            <input
+                                type="text"
+                                id="location"
+                                name="location"
+                                placeholder="e.g. Westlands, Nairobi">
+                            <span class="error-msg" id="location-error"></span>
+                        </div>
+
+                        <!-- ERRAND DATE -->
+                        <div class="form-group">
+                            <label for="errandDate">Preferred Date *</label>
+                            <input
+                                type="date"
+                                id="errandDate"
+                                name="errandDate">
+                            <span class="error-msg" id="errandDate-error"></span>
+                        </div>
+
+                        <!-- PREFERRED TIME -->
+                        <div class="form-group">
+                            <label for="errandTime">Preferred Time *</label>
+                            <select id="errandTime" name="errandTime">
+                                <option value="">-- Select a time slot --</option>
+                                <option value="morning">Morning (8am – 12pm)</option>
+                                <option value="afternoon">Afternoon (12pm – 5pm)</option>
+                                <option value="evening">Evening (5pm – 8pm)</option>
+                            </select>
+                            <span class="error-msg" id="errandTime-error"></span>
+                        </div>
+
+                        <!-- ADDITIONAL NOTES -->
+                        <div class="form-group">
+                            <label for="notes">Additional Notes <span style="color: var(--text-muted); font-weight: 400;">(optional)</span></label>
+                            <textarea
+                                id="notes"
+                                name="notes"
+                                placeholder="Describe your errand in detail — any specific items, addresses, or instructions...">
+                            </textarea>
+                        </div>
+
+                        <!-- TERMS CHECKBOX -->
+                        <div class="form-group" style="display: flex; align-items: flex-start; gap: 12px;">
+                            <input
+                                type="checkbox"
+                                id="terms"
+                                name="terms"
+                                style="width: auto; margin-top: 4px; accent-color: var(--primary);">
+                            <label for="terms" style="text-transform: none; letter-spacing: 0; font-weight: 400; color: var(--text-muted); font-size: 0.9rem;">
+                                I agree that Tuma Morgan may contact me via WhatsApp or phone to confirm this booking. *
+                            </label>
+                        </div>
+                        <span class="error-msg" id="terms-error" style="display: none; margin-top: -12px; margin-bottom: 16px;"></span>
+
+                        <!-- SUBMIT BUTTON -->
+                        <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; font-size: 1rem;">                            
+                            Submit Booking →
+                        </button>
+
+                    </form>
+                </div>
+
+                <!-- RIGHT: CONTACT INFO -->
+                <div>
+                    <span class="section-label">Get in Touch</span>
+                    <h2 style="font-family: var(--font-heading); font-size: 1.9rem; margin: 12px 0 28px;">
+                        Other Ways to Reach Us
+                    </h2>                   
+
+                    <div class="card" style="margin-bottom: 20px;">
+                        <div class="card-icon"><i data-feather="phone"></i></div>
+                        <h3>Call or WhatsApp</h3>
+                        <p>Reach us directly for quick bookings or urgent errands.</p>
+                        <a href="tel:0719532047" style="color: var(--primary); font-weight: 700; font-size: 1.1rem; display: block; margin-top: 12px;">
+                        0746 856 367
+                        </a>
+                    </div>
+
+                    <div class="card" style="margin-bottom: 20px;">
+                        <div class="card-icon"><i data-feather="message-circle"></i></div>
+                        <h3>WhatsApp Us</h3>
+                        <p>Send us a message and we'll respond within minutes during business hours.</p>
+                        <a href="https://wa.me/254746 856 367" target="_blank" class="btn btn-primary" style="margin-top: 16px;">
+                        Open WhatsApp →
+                        </a>
+                    </div>
+
+                    <div class="card" style="margin-bottom: 20px;">
+                        <div class="card-icon"><i data-feather="map-pin"></i></div>
+                        <h3>Our Location</h3>
+                        <p>Based in Nairobi CBD, serving all estates across the city.</p>
+                        <p style="color: var(--primary); font-weight: 600; margin-top: 8px;">Nairobi, Kenya</p>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-icon"><i data-feather="clock"></i></div>
+                        <h3>Business Hours</h3>
+                        <!-- TABLE used here to display hours — covers CAT 3 table requirement -->
+                        <table style="width: 100%; margin-top: 12px; font-size: 0.9rem;">
+                        <tr>
+                            <td style="color: var(--text-muted); padding: 6px 0;">Monday – Friday</td>
+                            <td style="color: var(--primary); font-weight: 600; text-align: right;">8am – 8pm</td>
+                        </tr>
+                        <tr>
+                            <td style="color: var(--text-muted); padding: 6px 0;">Saturday</td>
+                            <td style="color: var(--primary); font-weight: 600; text-align: right;">9am – 6pm</td>
+                        </tr>
+                        <tr>
+                            <td style="color: var(--text-muted); padding: 6px 0;">Sunday</td>
+                            <td style="color: var(--primary); font-weight: 600; text-align: right;">10am – 4pm</td>
+                        </tr>
+                        </table>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- FAQ SECTION -->
+        <section style="background: var(--bg-card); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+            <div class="section-header">
+                <span class="section-label">FAQ</span>
+                <h2>Frequently Asked Questions</h2>
+                <p>Quick answers to common questions about our service.</p>
+            </div>
+
+            <div class="grid-2" style="max-width: 900px; margin: 0 auto;">
+
+                <div class="card">
+                    <h3>How do I pay?</h3>
+                    <p>We accept M-Pesa payments. You pay after we confirm your booking and agree on the final price.</p>
+                </div>
+
+                <div class="card">
+                    <h3>How fast is the service?</h3>
+                    <p>Most errands are handled same-day. We confirm your booking within the hour of receiving it.</p>
+                </div>
+
+                <div class="card">
+                    <h3>What areas do you cover?</h3>
+                    <p>We operate across Nairobi — CBD, Westlands, Kasarani, Embakasi, Kileleshwa, and more.</p>
+                </div>
+
+                <div class="card">
+                    <h3>Is my errand safe?</h3>
+                    <p>Yes. All our team members are vetted. We send real-time WhatsApp updates throughout your errand.</p>
+                </div>
+
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="logo">Tuma Morgan Errands & Delivery</div>
+                <p>Professional errand services across Nairobi. Reliable, affordable, and always on time.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="services.html">Services & Pricing</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="contact.html">Book an Errand</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <ul>
+                <li><a href="tel:+254746856367"><i data-feather="phone"></i> 0746 856 367</a></li>
+                <li><a href="https://wa.me/254746856367" target="_blank"><i data-feather="message-circle"></i> WhatsApp Us</a></li>
+                <li><a href="#"><i data-feather="map-pin"></i> Nairobi CBD, Kenya</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Tuma Morgan Errands & Delivery. All rights reserved.</p>
+            <p>Designed by <span class="author-credit">Gus</span> &nbsp;|&nbsp; Reg No: <span class="author-credit">BSE-01-224</span></p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="js/main.js"></script>
+
+</body>
+</html>
